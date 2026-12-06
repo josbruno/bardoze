@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar do Zé — Catálogo de Bebidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --card-bg: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #2C2C2E;
+            --text-muted: #4A4A4F;
+            --border-subtle: #DCDCE0;
+            --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--text-secondary);
+            padding: 6px 4px;
+            width: 220px;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .search-box img {
+            width: 16px;
+            height: 16px;
+            opacity: 0.85;
+            margin-right: 10px;
+            object-fit: contain;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            width: 100%;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .cart-trigger:hover {
+            border-color: var(--text-primary);
+            background-color: #F2F2F5;
+        }
+
+        .cart-trigger img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        .cart-badge {
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 32px 100px;
+        }
+
+        .intro-banner {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 70px;
+        }
+
+        .intro-banner h1 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .intro-banner p {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .category-section {
+            margin-bottom: 90px;
+            scroll-margin-top: 110px;
+        }
+
+        .category-title {
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            padding-bottom: 16px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .brand-group {
+            margin-bottom: 56px;
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .product-image-wrapper img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .product-brand {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+            min-height: 2.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-volume {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            margin-top: auto;
+            margin-bottom: 16px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px 16px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            border: 1px solid var(--text-primary);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-add-cart:hover {
+            background-color: #FFFFFF;
+            color: var(--text-primary);
+        }
+
+        #no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-subtle);
+            padding: 56px 32px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .footer-legal {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .footer-info {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .toast-alert {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .toast-alert.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -440px;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background-color: #FFFFFF;
+            z-index: 250;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+            transition: right 0.3s ease;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 60px;
+            font-size: 0.95rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .cart-item img {
+            width: 54px;
+            height: 64px;
+            object-fit: contain;
+            background-color: #FAFAFA;
+            border-radius: 4px;
+            padding: 4px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border-subtle);
+            background-color: #FFFFFF;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--text-primary);
+        }
+
+        .btn-remove-item {
+            background: none;
+            border: none;
+            color: #B00020;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: auto;
+            text-decoration: underline;
+        }
+
+        .drawer-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border-subtle);
+            background-color: #FAFAFA;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary-full {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            border: 1px solid var(--text-primary);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary-full:hover {
+            background-color: #2C2C2E;
+        }
+
+        .btn-primary-full:disabled {
+            background-color: #CCCCCC;
+            border-color: #CCCCCC;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary-full {
+            width: 100%;
+            padding: 12px;
+            background-color: #FFFFFF;
+            color: var(--text-primary);
+            border: 1px solid var(--text-primary);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-secondary-full:hover {
+            background-color: #F2F2F5;
+        }
+
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -48%) scale(0.96);
+            width: 92%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            padding: 32px;
+            z-index: 300;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .checkout-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-top h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .payment-option img {
+            height: 32px;
+            max-width: 64px;
+            object-fit: contain;
+        }
+
+        .payment-option span {
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .payment-option.selected {
+            border: 2px solid var(--text-primary);
+            background-color: #F7F7F9;
+        }
+
+        .pix-box {
+            text-align: center;
+            background-color: #FAFAFA;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pix-box img.qr-code-img {
+            width: 180px;
+            height: 180px;
+            margin: 12px auto;
+            display: block;
+            border: 1px solid var(--border-subtle);
+            padding: 6px;
+            background: #FFFFFF;
+        }
+
+        .pix-copy-code {
+            font-size: 0.72rem;
+            background: #FFFFFF;
+            border: 1px dashed var(--text-secondary);
+            padding: 8px;
+            border-radius: 4px;
+            word-break: break-all;
+            margin: 10px 0;
+            color: var(--text-secondary);
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .receipt-box {
+            background-color: #FFFDF7;
+            border: 1px dashed #8E8E93;
+            padding: 22px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1px dashed #CCCCCC;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .receipt-badge-ok {
+            display: inline-block;
+            background-color: #1B5E20;
+            color: #FFFFFF;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .receipt-items {
+            border-top: 1px dashed #CCCCCC;
+            border-bottom: 1px dashed #CCCCCC;
+            padding: 10px 0;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 1080px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 860px) {
+            .header-container {
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            main {
+                padding: 40px 20px 70px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="brand-logo">Bar do Zé</a>
+
+            <nav aria-label="Navegação por categorias">
+                <ul class="nav-menu">
+                    <li><a href="#licores">Licores</a></li>
+                    <li><a href="#whisky">Whisky</a></li>
+                    <li><a href="#rum">Rum</a></li>
+                    <li><a href="#gin">Gin</a></li>
+                    <li><a href="#espumantes-vinhos">Espumantes e Vinhos</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <img src="img/lupa-arredondada.png" alt="Buscar">
+                    <input type="text" id="searchInput" placeholder="Buscar bebida ou marca..." aria-label="Buscar bebida ou marca">
+                </div>
+
+                <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrinho de compras">
+                    <img src="img/carrinho-de-compras.png" alt="Carrinho">
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro-banner">
+            <h1>Carta de Bebidas</h1>
+            <p>Uma seleção curada de rótulos clássicos e contemporâneos para todos os momentos.</p>
+        </div>
+
+        <div id="no-results">
+            Nenhuma bebida encontrada para a sua busca.
+        </div>
+
+        <section id="licores" class="category-section">
+            <h2 class="category-title">Licores</h2>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Ballena</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/ballena.webp" alt="Ballena Original Morango">
+                        </div>
+                        <span class="product-brand">Ballena</span>
+                        <h4 class="product-name">Ballena Tradicional de Morango</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/ballena_chocolate_ecaramelo.jpg" alt="Ballena de Chocolate com Caramelo">
+                        </div>
+                        <span class="product-brand">Ballena</span>
+                        <h4 class="product-name">Ballena Chocolate com Caramelo</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/ballena de coco.webp" alt="Ballena de Coco">
+                        </div>
+                        <span class="product-brand">Ballena</span>
+                        <h4 class="product-name">Ballena Coco</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/ballena doce de leite.jpg" alt="Ballena de Doce de Leite">
+                        </div>
+                        <span class="product-brand">Ballena</span>
+                        <h4 class="product-name">Ballena Doce de Leite</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Stock</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/stock-curacau-blue-720ml_1_2000.webp" alt="Licor Stock Curaçau Blue">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Curaçau Blue </h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/licor de morango sotck 720 ml.jpg" alt="Licor Stock Morango">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Morango</h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/licor stocck pessego.webp" alt="Licor Stock Pêssego">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Pêssego</h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/licor creme de menta sotck.jpg" alt="Licor Stock Creme de Menta">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Creme de Menta</h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/licor de creme cacao stock 720ml.webp" alt="Licor Stock Creme de Cacao">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Creme de Cacao</h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/licor cappuccino stock.webp" alt="Licor Stock Cappuccino">
+                        </div>
+                        <span class="product-brand">Stock</span>
+                        <h4 class="product-name">Licor Stock Cappuccino</h4>
+                        <span class="product-volume">720ml</span>
+                        <span class="product-price">R$ 53,90</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Rein</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rein licor fino de banana.webp" alt="Licor Fino Rein Banana">
+                        </div>
+                        <span class="product-brand">Rein</span>
+                        <h4 class="product-name">Licor Fino Rein Banana</h4>
+                        <span class="product-volume">500ml</span>
+                        <span class="product-price">R$ 39,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rein licor fino de canela.webp" alt="Licor Fino Rein Canela">
+                        </div>
+                        <span class="product-brand">Rein</span>
+                        <h4 class="product-name">Licor Fino Rein Canela</h4>
+                        <span class="product-volume">500ml</span>
+                        <span class="product-price">R$ 39,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rein licor fino de jabuticaba.webp" alt="Licor Fino Rein Jabuticaba">
+                        </div>
+                        <span class="product-brand">Rein</span>
+                        <h4 class="product-name">Licor Fino Rein Jabuticaba</h4>
+                        <span class="product-volume">500ml</span>
+                        <span class="product-price">R$ 39,90</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Vinícola Castanho / Outros</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Branco-Licoroso-Doce-shop.webp" alt="Licor Fino Branco">
+                        </div>
+                        <span class="product-brand">Vinícola Castanho</span>
+                        <h4 class="product-name">Licor Fino Branco</h4>
+                        <span class="product-volume">500ml</span>
+                        <span class="product-price">R$ 43,00</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="whisky" class="category-section">
+            <h2 class="category-title">Whisky</h2>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Jack Daniel's</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/whisky jack daniels old no. 7 tennessee 1l.webp" alt="Jack Daniel's Old No. 7 Tennessee">
+                        </div>
+                        <span class="product-brand">Jack Daniel's</span>
+                        <h4 class="product-name">Jack Daniel's Old No. 7 Tennessee</h4>
+                        <span class="product-volume">1L</span>
+                        <span class="product-price">R$ 125,96</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Whisky Jack Daniel's Tennessee Apple de 1 L.webp" alt="Jack Daniel's Tennessee Apple">
+                        </div>
+                        <span class="product-brand">Jack Daniel's</span>
+                        <h4 class="product-name">Jack Daniel's Tennessee Apple</h4>
+                        <span class="product-volume">1L</span>
+                        <span class="product-price">R$ 144,96</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Whisky Jack Daniel's Tennessee Blackberry Amora 1L Original.webp" alt="Jack Daniel's Tennessee Blackberry (Amora)">
+                        </div>
+                        <span class="product-brand">Jack Daniel's</span>
+                        <h4 class="product-name">Jack Daniel's Tennessee Blackberry (Amora)</h4>
+                        <span class="product-volume">1L</span>
+                        <span class="product-price">R$ 224,25</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/D_NQ_NP_2X_888609-MLB48741925013_012022-F-whisky-americano-honey-jack-daniels-garrafa-1l--mel.webp" alt="Jack Daniel's Tennessee Honey">
+                        </div>
+                        <span class="product-brand">Jack Daniel's</span>
+                        <h4 class="product-name">Jack Daniel's Tennessee Honey</h4>
+                        <span class="product-volume">1L</span>
+                        <span class="product-price">R$ 144,96</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="rum" class="category-section">
+            <h2 class="category-title">Rum</h2>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Bacardí</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rum bacardi carta blanca.webp" alt="Rum Bacardí Carta Blanca">
+                        </div>
+                        <span class="product-brand">Bacardí</span>
+                        <h4 class="product-name">Rum Bacardí Carta Blanca</h4>
+                        <span class="product-volume">980ml</span>
+                        <span class="product-price">R$ 49,96</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rum carta oro envelhecido.jpg" alt="Rum Bacardí Carta Oro Envelhecido">
+                        </div>
+                        <span class="product-brand">Bacardí</span>
+                        <h4 class="product-name">Rum Bacardí Carta Oro Envelhecido</h4>
+                        <span class="product-volume">980ml</span>
+                        <span class="product-price">R$ 59,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rum bicardi big apple.jpg" alt="Rum Bacardí Big Apple">
+                        </div>
+                        <span class="product-brand">Bacardí</span>
+                        <h4 class="product-name">Rum Bacardí Big Apple</h4>
+                        <span class="product-volume">980ml</span>
+                        <span class="product-price">R$ 64,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rum cabardi mojito limao e hortela.jpg" alt="Rum Bacardí Mojito Limão e Hortelã">
+                        </div>
+                        <span class="product-brand">Bacardí</span>
+                        <h4 class="product-name">Rum Bacardí Mojito Limão e Hortelã</h4>
+                        <span class="product-volume">980ml</span>
+                        <span class="product-price">R$ 64,90</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="gin" class="category-section">
+            <h2 class="category-title">Gin</h2>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Tanqueray</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/gin tanqueray london dry 575 ml.webp" alt="Gin Tanqueray London Dry">
+                        </div>
+                        <span class="product-brand">Tanqueray</span>
+                        <h4 class="product-name">Gin Tanqueray London Dry</h4>
+                        <span class="product-volume">575ml</span>
+                        <span class="product-price">R$ 119,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/gin tanqueray sevila laranja.webp" alt="Gin Tanqueray Flor de Sevilla (Laranja)">
+                        </div>
+                        <span class="product-brand">Tanqueray</span>
+                        <h4 class="product-name">Gin Tanqueray Flor de Sevilla (Laranja)</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/gin tanqueray royale.webp" alt="Gin Tanqueray Royale">
+                        </div>
+                        <span class="product-brand">Tanqueray</span>
+                        <h4 class="product-name">Gin Tanqueray Royale</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/gin tanqueray rangepur lime.webp" alt="Gin Tanqueray Rangpur Lime">
+                        </div>
+                        <span class="product-brand">Tanqueray</span>
+                        <h4 class="product-name">Gin Tanqueray Rangpur Lime</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 139,90</span>
+                    </article>
+
+                
+                </div>
+            </div>
+        </section>
+
+        <section id="espumantes-vinhos" class="category-section">
+            <h2 class="category-title">Espumantes e Vinhos</h2>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Chandon Brasil</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/espumante branco brut réserve chandon 750 ml.webp" alt="Espumante Chandon Réserve Brut">
+                        </div>
+                        <span class="product-brand">Chandon Brasil</span>
+                        <h4 class="product-name">Espumante Chandon Réserve Brut</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 99,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/espumante brut rosé.webp" alt="Espumante Chandon Brut Rosé">
+                        </div>
+                        <span class="product-brand">Chandon Brasil</span>
+                        <h4 class="product-name">Espumante Chandon Brut Rosé</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 109,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Chandon Brasil (750ml) Riche Demi-Sec (Suave).webp" alt="Espumante Chandon Riche Demi-Sec">
+                        </div>
+                        <span class="product-brand">Chandon Brasil</span>
+                        <h4 class="product-name">Espumante Chandon Riche Demi-Sec</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 99,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Passion espumante.webp" alt="Espumante Chandon Passion">
+                        </div>
+                        <span class="product-brand">Chandon Brasil</span>
+                        <h4 class="product-name">Espumante Chandon Passion</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 109,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/Chandon Brasil (750ml) Garden Spritz (Com toque de laranja amarga e especiarias)..jpg" alt="Espumante Chandon Garden Spritz">
+                        </div>
+                        <span class="product-brand">Chandon Brasil</span>
+                        <h4 class="product-name">Espumante Chandon Garden Spritz</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 119,90</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="brand-group">
+                <h3 class="brand-title">Vinhos</h3>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/vinho bordo seco.webp" alt="Vinho Bordô Seco">
+                        </div>
+                        <span class="product-brand">Vinhos</span>
+                        <h4 class="product-name">Vinho Bordô Seco</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 29,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/vinho-bordosuave-1.webp" alt="Vinho Bordô Suave">
+                        </div>
+                        <span class="product-brand">Vinhos</span>
+                        <h4 class="product-name">Vinho Bordô Suave</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 29,90</span>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="img/rose-suave vinho.webp" alt="Vinho Rosé Suave">
+                        </div>
+                        <span class="product-brand">Vinhos</span>
+                        <h4 class="product-name">Vinho Rosé Suave</h4>
+                        <span class="product-volume">750ml</span>
+                        <span class="product-price">R$ 34,90</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Bar do Zé</div>
+            <p class="footer-legal">Beba com moderação. Venda proibida para menores de 18 anos.</p>
+            <div class="footer-info">
+                <p>Rua das Oliveiras, 420 — Centro • Contato: (11) 99999-0000 • contato@bardoze.com.br</p>
+                <p>Projeto desenvolvido exclusivamente para fins acadêmicos e demonstração de catálogo digital.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-alert" id="toastAlert"></div>
+
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras">
+        <div class="drawer-header">
+            <h2>Seu Carrinho</h2>
+            <button type="button" class="btn-close" id="closeCartBtn" aria-label="Fechar carrinho">×</button>
+        </div>
+
+        <div class="drawer-body" id="cartItemsContainer">
+            <p class="empty-cart-msg">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span id="cartTotalValue">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-primary-full" id="goToCheckoutBtn" disabled>Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div id="paymentStep">
+            <div class="modal-top">
+                <h2 id="checkoutTitle">Pagamento</h2>
+                <button type="button" class="btn-close" id="closeCheckoutBtn" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="form-group">
+                <label for="customerName">Nome Completo</label>
+                <input type="text" id="customerName" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="form-group">
+                <label>Escolha a forma de pagamento</label>
+                <div class="payment-methods-grid">
+                    <div class="payment-option selected" data-method="pix">
+                        <img src="img/pix.jpg" alt="PIX">
+                        <span>PIX</span>
+                    </div>
+                    <div class="payment-option" data-method="credito">
+                        <img src="img/cartão de crédito.jpg" alt="Cartão de Crédito">
+                        <span>Crédito</span>
+                    </div>
+                    <div class="payment-option" data-method="debito">
+                        <img src="img/cartão de debito.png" alt="Cartão de Débito">
+                        <span>Débito</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pixFields">
+                <div class="pix-box">
+                    <p style="font-weight: 500; font-size: 0.9rem;">Escaneie o QR Code para pagar</p>
+                    <img id="qrCodeImage" class="qr-code-img" src="" alt="QR Code PIX">
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Valor: <strong id="pixTotalDisplay">R$ 0,00</strong></p>
+                    <div class="pix-copy-code" id="pixCopyPasteCode">00020126360014BR.GOV.BCB.PIX0114+55119999900005204000053039865802BR5910BAR DO ZE6009SAO PAULO62070503***6304</div>
+                    <button type="button" class="btn-secondary-full" id="copyPixBtn">Copiar Código PIX</button>
+                </div>
+            </div>
+
+            <div id="cardFields" style="display: none;">
+                <div class="form-group">
+                    <label for="cardNumber">Número do Cartão</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label for="cardHolder">Nome Impresso no Cartão</label>
+                    <input type="text" id="cardHolder" placeholder="COMO ESTÁ NO CARTÃO">
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Validade</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvv">CVV</label>
+                        <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+                    </div>
+                </div>
+                <div class="form-group" id="installmentsGroup">
+                    <label for="cardInstallments">Parcelamento</label>
+                    <select id="cardInstallments"></select>
+                </div>
+            </div>
+
+            <button type="button" class="btn-primary-full" id="confirmPaymentBtn">Confirmar Pagamento</button>
+        </div>
+
+        <div id="receiptStep" style="display: none;">
+            <div class="modal-top">
+                <h2>Comprovante</h2>
+                <button type="button" class="btn-close" id="closeReceiptBtn" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="receipt-box" id="receiptContent"></div>
+
+            <button type="button" class="btn-primary-full" id="downloadReceiptBtn">Baixar Comprovante (.txt)</button>
+            <button type="button" class="btn-secondary-full" onclick="window.print()">Imprimir Comprovante</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.product-card');
+            const brandGroups = document.querySelectorAll('.brand-group');
+            const categorySections = document.querySelectorAll('.category-section');
+            const noResults = document.getElementById('no-results');
+
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                let visibleCardsCount = 0;
+
+                cards.forEach(card => {
+                    const name = card.querySelector('.product-name').textContent.toLowerCase();
+                    const brand = card.querySelector('.product-brand').textContent.toLowerCase();
+                    
+                    if (name.includes(term) || brand.includes(term)) {
+                        card.style.display = 'flex';
+                        visibleCardsCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                brandGroups.forEach(group => {
+                    const hasVisibleCard = Array.from(group.querySelectorAll('.product-card'))
+                        .some(card => card.style.display !== 'none');
+                    group.style.display = hasVisibleCard ? 'block' : 'none';
+                });
+
+                categorySections.forEach(section => {
+                    const hasVisibleGroup = Array.from(section.querySelectorAll('.brand-group'))
+                        .some(group => group.style.display !== 'none');
+                    section.style.display = hasVisibleGroup ? 'block' : 'none';
+                });
+
+                noResults.style.display = visibleCardsCount === 0 ? 'block' : 'none';
+            });
+
+            let cart = [];
+            let selectedPaymentMethod = 'pix';
+            let lastReceiptText = '';
+
+            const toastAlert = document.getElementById('toastAlert');
+            const overlayBackdrop = document.getElementById('overlayBackdrop');
+            const cartDrawer = document.getElementById('cartDrawer');
+            const checkoutModal = document.getElementById('checkoutModal');
+            const cartCountEl = document.getElementById('cartCount');
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartTotalValue = document.getElementById('cartTotalValue');
+            const goToCheckoutBtn = document.getElementById('goToCheckoutBtn');
+
+            function formatBRL(value) {
+                return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            }
+
+            function parseBRL(text) {
+                return parseFloat(text.replace('R$', '').replace(/\./g, '').replace(',', '.').trim());
+            }
+
+            let toastTimeout;
+            function showToast(message) {
+                toastAlert.textContent = message;
+                toastAlert.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastAlert.classList.remove('show');
+                }, 2600);
+            }
+
+            cards.forEach((card, index) => {
+                const name = card.querySelector('.product-name').textContent.trim();
+                const volume = card.querySelector('.product-volume').textContent.trim();
+                const priceText = card.querySelector('.product-price').textContent.trim();
+                const price = parseBRL(priceText);
+                const imgSrc = card.querySelector('img').getAttribute('src');
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-add-cart';
+                btn.textContent = 'Adicionar ao Carrinho';
+                btn.addEventListener('click', () => {
+                    addToCart({
+                        id: 'prod-' + index,
+                        name: `${name} (${volume})`,
+                        price,
+                        imgSrc
+                    });
+                });
+                card.appendChild(btn);
+            });
+
+            function addToCart(product) {
+                const existing = cart.find(item => item.id === product.id);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ ...product, qty: 1 });
+                }
+                updateCartUI();
+                showToast(`"${product.name}" adicionado ao carrinho.`);
+            }
+
+            function changeQty(id, delta) {
+                const item = cart.find(i => i.id === id);
+                if (!item) return;
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                updateCartUI();
+            }
+
+            function removeItem(id) {
+                cart = cart.filter(i => i.id !== id);
+                updateCartUI();
+            }
+
+            function getCartTotal() {
+                return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            }
+
+            function updateCartUI() {
+                const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+                cartCountEl.textContent = totalItems;
+
+                const totalAmount = getCartTotal();
+                cartTotalValue.textContent = formatBRL(totalAmount);
+                goToCheckoutBtn.disabled = cart.length === 0;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Seu carrinho está vazio.</p>';
+                    return;
+                }
+
+                cartItemsContainer.innerHTML = '';
+                cart.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+                    row.innerHTML = `
+                        <img src="${item.imgSrc}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${formatBRL(item.price * item.qty)}</div>
+                            <div class="cart-item-controls">
+                                <button type="button" class="qty-btn" data-action="dec">-</button>
+                                <span>${item.qty}</span>
+                                <button type="button" class="qty-btn" data-action="inc">+</button>
+                                <button type="button" class="btn-remove-item">Remover</button>
+                            </div>
+                        </div>
+                    `;
+
+                    row.querySelector('[data-action="dec"]').addEventListener('click', () => changeQty(item.id, -1));
+                    row.querySelector('[data-action="inc"]').addEventListener('click', () => changeQty(item.id, 1));
+                    row.querySelector('.btn-remove-item').addEventListener('click', () => removeItem(item.id));
+
+                    cartItemsContainer.appendChild(row);
+                });
+            }
+
+            function openCart() {
+                cartDrawer.classList.add('open');
+                overlayBackdrop.classList.add('active');
+            }
+
+            function closeAllOverlays() {
+                cartDrawer.classList.remove('open');
+                checkoutModal.classList.remove('active');
+                overlayBackdrop.classList.remove('active');
+            }
+
+            document.getElementById('openCartBtn').addEventListener('click', openCart);
+            document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
+            document.getElementById('closeCheckoutBtn').addEventListener('click', closeAllOverlays);
+            document.getElementById('closeReceiptBtn').addEventListener('click', closeAllOverlays);
+            overlayBackdrop.addEventListener('click', closeAllOverlays);
+
+            goToCheckoutBtn.addEventListener('click', () => {
+                cartDrawer.classList.remove('open');
+                document.getElementById('paymentStep').style.display = 'block';
+                document.getElementById('receiptStep').style.display = 'none';
+                prepareCheckoutData();
+                checkoutModal.classList.add('active');
+            });
+
+            function prepareCheckoutData() {
+                const total = getCartTotal();
+                document.getElementById('pixTotalDisplay').textContent = formatBRL(total);
+
+                const pixPayload = `00020126360014BR.GOV.BCB.PIX0114+5511999990000520400005303986540${total.toFixed(2)}5802BR5909BAR DO ZE6009SAO PAULO62070503***6304`;
+                document.getElementById('pixCopyPasteCode').textContent = pixPayload;
+                document.getElementById('qrCodeImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pixPayload)}`;
+
+                const installmentsSelect = document.getElementById('cardInstallments');
+                installmentsSelect.innerHTML = '';
+                for (let i = 1; i <= 6; i++) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `${i}x de ${formatBRL(total / i)} sem juros`;
+                    installmentsSelect.appendChild(option);
+                }
+            }
+
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedPaymentMethod = option.dataset.method;
+
+                    const pixFields = document.getElementById('pixFields');
+                    const cardFields = document.getElementById('cardFields');
+                    const installmentsGroup = document.getElementById('installmentsGroup');
+
+                    if (selectedPaymentMethod === 'pix') {
+                        pixFields.style.display = 'block';
+                        cardFields.style.display = 'none';
+                    } else {
+                        pixFields.style.display = 'none';
+                        cardFields.style.display = 'block';
+                        installmentsGroup.style.display = selectedPaymentMethod === 'credito' ? 'block' : 'none';
+                    }
+                });
+            });
+
+            document.getElementById('copyPixBtn').addEventListener('click', () => {
+                const code = document.getElementById('pixCopyPasteCode').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast('Código PIX copiado!');
+                });
+            });
+
+            document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+                const customerName = document.getElementById('customerName').value.trim();
+                if (!customerName) {
+                    showToast('Por favor, informe seu nome completo.');
+                    document.getElementById('customerName').focus();
+                    return;
+                }
+
+                if (selectedPaymentMethod !== 'pix') {
+                    const cardNum = document.getElementById('cardNumber').value.trim();
+                    const cardHolder = document.getElementById('cardHolder').value.trim();
+                    const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                    const cardCvv = document.getElementById('cardCvv').value.trim();
+
+                    if (!cardNum || !cardHolder || !cardExpiry || !cardCvv) {
+                        showToast('Preencha todos os dados do cartão.');
+                        return;
+                    }
+                }
+
+                generateReceipt(customerName);
+            });
+
+            function generateReceipt(customerName) {
+                const total = getCartTotal();
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR');
+                const protocol = 'BDZ-' + Math.floor(100000 + Math.random() * 900000);
+
+                let methodLabel = 'PIX';
+                if (selectedPaymentMethod === 'credito') {
+                    const parc = document.getElementById('cardInstallments').value;
+                    methodLabel = `Cartão de Crédito (${parc}x)`;
+                } else if (selectedPaymentMethod === 'debito') {
+                    methodLabel = 'Cartão de Débito';
+                }
+
+                let itemsHtml = '';
+                let itemsTxt = '';
+                cart.forEach(item => {
+                    const sub = formatBRL(item.price * item.qty);
+                    itemsHtml += `<div class="receipt-line"><span>${item.qty}x ${item.name}</span><span>${sub}</span></div>`;
+                    itemsTxt += `${item.qty}x ${item.name} - ${sub}\n`;
+                });
+
+                document.getElementById('receiptContent').innerHTML = `
+                    <div class="receipt-header">
+                        <span class="receipt-badge-ok">Pagamento Realizado</span>
+                        <h3>BAR DO ZÉ</h3>
+                        <p style="font-size: 0.78rem; color: var(--text-secondary);">Comprovante de Pedido #${protocol}</p>
+                    </div>
+                    <div class="receipt-line"><strong>Cliente:</strong><span>${customerName}</span></div>
+                    <div class="receipt-line"><strong>Data/Hora:</strong><span>${dateStr}</span></div>
+                    <div class="receipt-line"><strong>Pagamento:</strong><span>${methodLabel}</span></div>
+                    <div class="receipt-items">${itemsHtml}</div>
+                    <div class="receipt-line" style="font-size: 1rem; font-weight: 600;">
+                        <span>TOTAL PAGO:</span>
+                        <span>${formatBRL(total)}</span>
+                    </div>
+                `;
+
+                lastReceiptText =
+`========================================
+               BAR DO ZÉ
+        COMPROVANTE DE PAGAMENTO
+========================================
+Status: PAGAMENTO REALIZADO
+Protocolo: #${protocol}
+Data/Hora: ${dateStr}
+Cliente: ${customerName}
+Forma de Pagamento: ${methodLabel}
+----------------------------------------
+ITENS DO PEDIDO:
+${itemsTxt}----------------------------------------
+TOTAL PAGO: ${formatBRL(total)}
+========================================
+Beba com moderação. Venda proibida
+para menores de 18 anos.
+`;
+
+                cart = [];
+                updateCartUI();
+
+                document.getElementById('paymentStep').style.display = 'none';
+                document.getElementById('receiptStep').style.display = 'block';
+                showToast('Pagamento aprovado com sucesso!');
+            }
+
+            document.getElementById('downloadReceiptBtn').addEventListener('click', () => {
+                const blob = new Blob([lastReceiptText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'comprovante-bar-do-ze.txt';
+                link.click();
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>
